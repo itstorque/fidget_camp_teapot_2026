@@ -1,0 +1,19 @@
+{
+  "name": "spill-the-tea-server",
+  "version": "1.0.0",
+  "description": "API + website backend for uploading, listing, and playing back audio tea spilled from teapots",
+  "main": "src/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.3.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "multer": "^2.2.0",
+    "openai": "^4.63.0"
+  }
+}

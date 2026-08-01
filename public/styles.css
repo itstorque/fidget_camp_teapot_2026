@@ -1,0 +1,122 @@
+:root {
+  color-scheme: light dark;
+  --accent: #6c5ce7;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1.5rem;
+}
+
+header h1 { margin: 0; width: 100%; }
+header p { margin: 0; opacity: 0.7; flex: 1; }
+
+button {
+  cursor: pointer;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: white;
+  border-radius: 6px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.9rem;
+}
+
+button.secondary {
+  background: transparent;
+  color: var(--accent);
+}
+
+#admin-recorder {
+  border: 1px dashed var(--accent);
+  border-radius: 10px;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+#admin-recorder h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  opacity: 0.8;
+}
+
+.recorder-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+#record-toggle-btn.recording {
+  background: #d63031;
+  border-color: #d63031;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+#record-status {
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+#dare-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.dare {
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+.dare-header {
+  display: flex;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  opacity: 0.7;
+  margin-bottom: 0.5rem;
+}
+
+.dare audio { width: 100%; margin-bottom: 0.5rem; }
+
+.dare-transcript {
+  font-style: italic;
+  opacity: 0.85;
+  min-height: 1.2em;
+}
+
+.dare-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.dare-actions .delete-btn {
+  background: #d63031;
+  border-color: #d63031;
+}
+
+.empty-state {
+  text-align: center;
+  opacity: 0.6;
+  padding: 2rem;
+}

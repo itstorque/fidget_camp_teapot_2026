@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spill the Tea</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>🫖 Spill the Tea</h1>
+    <p>Audio tea spilled from teapots, uploaded here.</p>
+    <button id="refresh-btn">Refresh</button>
+    <button id="admin-login-btn">Admin login</button>
+    <button id="admin-logout-btn" hidden>Logout</button>
+  </header>
+
+  <section id="admin-recorder" hidden>
+    <h2>Spill some tea (admin)</h2>
+    <div class="recorder-controls">
+      <button id="record-toggle-btn">● Record</button>
+      <span id="record-status"></span>
+    </div>
+  </section>
+
+  <main>
+    <ul id="dare-list"></ul>
+  </main>
+
+  <template id="dare-item-template">
+    <li class="dare">
+      <div class="dare-header">
+        <span class="dare-id"></span>
+        <span class="dare-date"></span>
+        <span class="dare-device"></span>
+      </div>
+      <audio controls preload="none"></audio>
+      <p class="dare-transcript"></p>
+      <div class="dare-actions">
+        <button class="move-up-btn admin-only" hidden>▲ Move up</button>
+        <button class="move-down-btn admin-only" hidden>▼ Move down</button>
+        <button class="delete-btn admin-only" hidden>Delete</button>
+      </div>
+    </li>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
