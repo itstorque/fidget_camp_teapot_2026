@@ -24,6 +24,28 @@ The website is served at `http://localhost:3000/`. Find your machine's LAN
 IP (e.g. `ipconfig getifaddr en0` on macOS) so the ESP32 can reach it, e.g.
 `http://192.168.1.50:3000`.
 
+### Deploying to Render
+
+Render's filesystem is ephemeral, so the SQLite DB and uploaded audio would
+normally be wiped on every redeploy. To persist them:
+
+1. Set **Root Directory** to `server` in the Render service settings.
+2. Add a [persistent disk](https://render.com/docs/disks) mounted at
+   `/var/data` (e.g. 5 GB).
+3. In the Render dashboard's Environment settings (not `.env`, which isn't
+   deployed), set `DATA_DIR=/var/data`. The server will store `dares.db` and
+   the `uploads/` folder there automatically.
+
+**Storage math:** ESP32 recordings are uploaded as uncompressed 16 kHz,
+16-bit mono WAV (32 KB/sec). A 5 GB disk holds roughly:
+
+$$
+\frac{5 \times 1024^3 \text{ bytes}}{32{,}000 \text{ bytes/sec}} \approx 167{,}772 \text{ sec} \approx 46.6 \text{ hours}
+$$
+
+Recordings made from the website (via the browser's microphone) are
+compressed WebM/Opus and take up far less space per second.
+
 ## 2. API reference
 
 | Method | Path                        | Description                                   |

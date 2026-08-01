@@ -2,7 +2,11 @@ const fs = require('fs');
 const path = require('path');
 const OpenAI = require('openai');
 
-const UPLOADS_DIR = path.join(__dirname, '..', 'uploads');
+// DATA_DIR lets this point at a persistent disk (e.g. Render's /var/data).
+// Defaults to server/uploads for local development. Must match routes/dares.js.
+const UPLOADS_DIR = process.env.DATA_DIR
+  ? path.join(process.env.DATA_DIR, 'uploads')
+  : path.join(__dirname, '..', 'uploads');
 
 let client = null;
 function getClient() {

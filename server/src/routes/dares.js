@@ -7,7 +7,11 @@ const db = require('../db');
 const whisper = require('../whisper');
 const { requireAdmin } = require('../middleware/adminAuth');
 
-const UPLOADS_DIR = path.join(__dirname, '..', '..', 'uploads');
+// DATA_DIR lets this point at a persistent disk (e.g. Render's /var/data).
+// Defaults to server/uploads for local development.
+const UPLOADS_DIR = process.env.DATA_DIR
+  ? path.join(process.env.DATA_DIR, 'uploads')
+  : path.join(__dirname, '..', '..', 'uploads');
 fs.mkdirSync(UPLOADS_DIR, { recursive: true });
 
 const router = express.Router();
