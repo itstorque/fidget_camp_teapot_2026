@@ -10,7 +10,7 @@
 //   POST /api/blinds   body: { "state": "CLOSED" } -> ESP32 closes the blinds
 //
 // e.g. curl -X POST -H "Content-Type: application/json" \
-//        -d '{"state":"OPEN"}' http://<server-host>:3000/api/blinds
+//        -d '{"state":"OPEN"}' http://<server-host>/api/blinds
 //
 // Wiring (defaults below, change the #defines to match your driver):
 //   PUL/STEP -> pulsePin, DIR -> dirPin, GND -> GND, driver powered separately.
@@ -19,9 +19,17 @@
 // credentials + the dare-server's base URL.
 
 #include <WiFi.h>
+#include <WiFiClientSecure.h>
 #include <HTTPClient.h>
 #include <ArduinoJson.h>
-#include "config.h"
+
+#define WIFI_SSID       "<your-wifi-ssid>"
+#define WIFI_PASSWORD   "<your-wifi-password>"
+
+// Base URL of the dare-server (same server that runs server/src/index.js),
+// e.g. "http://192.168.1.50:3000"
+#define SERVER_BASE_URL "<url>"
+
 
 // How often to poll the server for the latest desired state.
 const unsigned long pollIntervalMillis = 2000;
@@ -86,8 +94,26 @@ void closeBlinds() {
 // Fetches the desired state from GET /api/blinds and rotates the motor if
 // it differs from what we last acted on.
 void pollServerState() {
+  String url = String(SERVER_BASE_URL) + "/api/blinds";
   HTTPClient http;
-  http.begin(String(SERVER_BASE_URL) + "/api/blinds");
+  WiFiClientSecure client; // must outlive http.begin()/GET(), keep it in this scope
+  bool began;
+
+  if (url.startsWith("https://")) {
+    // Render (and most hosted servers) only serve HTTPS. We skip certificate
+    // validation here for simplicity; use a root CA cert if you need to
+    // verify the server's identity.
+    client.setInsecure();
+    began = http.begin(client, url);
+  } else {
+    began = http.begin(url);
+  }
+
+  if (!began) {
+    Serial.println("Failed to begin HTTP request");
+    return;
+  }
+
   int status = http.GET();
   if (status != 200) {
     Serial.printf("Failed to poll /api/blinds (HTTP %d)\n", status);
