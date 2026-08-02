@@ -45,6 +45,26 @@ button.secondary {
   margin-bottom: 1.5rem;
 }
 
+#admin-blinds {
+  border: 1px dashed var(--accent);
+  border-radius: 10px;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+#admin-blinds h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  opacity: 0.8;
+}
+
+.blinds-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+
 #admin-recorder h2 {
   margin: 0 0 0.75rem;
   font-size: 1rem;

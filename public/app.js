@@ -1,5 +1,6 @@
 const API_BASE = '/api/dares';
 const ADMIN_BASE = '/api/admin';
+const BLINDS_BASE = '/api/blinds';
 const ADMIN_PASSWORD_KEY = 'spillTheTeaAdminPassword';
 
 const listEl = document.getElementById('dare-list');
@@ -14,6 +15,10 @@ const adminLogoutBtn = document.getElementById('admin-logout-btn');
 const adminRecorderEl = document.getElementById('admin-recorder');
 const recordToggleBtn = document.getElementById('record-toggle-btn');
 const recordStatusEl = document.getElementById('record-status');
+const adminBlindsEl = document.getElementById('admin-blinds');
+const blindsOpenBtn = document.getElementById('blinds-open-btn');
+const blindsCloseBtn = document.getElementById('blinds-close-btn');
+const blindsStatusEl = document.getElementById('blinds-status');
 
 let isAdmin = false;
 
@@ -34,6 +39,7 @@ function setAdminUI(enabled) {
   adminLoginBtn.hidden = enabled;
   adminLogoutBtn.hidden = !enabled;
   adminRecorderEl.hidden = !enabled;
+  adminBlindsEl.hidden = !enabled;
   document.querySelectorAll('.admin-only').forEach((el) => {
     el.hidden = !enabled;
   });
@@ -57,6 +63,28 @@ function handleAdminLogout() {
   sessionStorage.removeItem(ADMIN_PASSWORD_KEY);
   setAdminUI(false);
 }
+
+async function setBlindsState(desiredState) {
+  blindsStatusEl.textContent = 'Sending…';
+  try {
+    const res = await fetch(`${BLINDS_BASE}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...adminHeaders() },
+      body: JSON.stringify({ state: desiredState }),
+    });
+    if (!res.ok) throw new Error(`Request failed (HTTP ${res.status})`);
+    blindsStatusEl.textContent = `Blinds set to ${desiredState}`;
+  } catch (err) {
+    blindsStatusEl.textContent = `Error: ${err.message}`;
+  } finally {
+    setTimeout(() => {
+      blindsStatusEl.textContent = '';
+    }, 3000);
+  }
+}
+
+blindsOpenBtn.addEventListener('click', () => setBlindsState('OPEN'));
+blindsCloseBtn.addEventListener('click', () => setBlindsState('CLOSED'));
 
 adminLoginBtn.addEventListener('click', handleAdminLogin);
 adminLogoutBtn.addEventListener('click', handleAdminLogout);
